@@ -34,13 +34,13 @@ int main(int argc, char* argv[])
 
 	while (order_receiver.HasNextOrder()) {
 		auto order_info = order_receiver.GetNextOrder();
-		std::cout << "Новая заявка: " << (order_info.GetType() == OrderType::kSell ? "продажа, " : "покупка, ")
-									  << "id = " << order_info.GetOrderId() << ", "
-									  << "колличество = " << order_info.GetCount() << ", "
-									  << "цена за ед = " << order_info.GetPrice() << " коп., "
-									  << "инструмент = " << order_info.GetSecurityId() << std::endl;
+		std::cout << "Новая заявка: " << (order_info.type == OrderType::kSell ? "продажа, " : "покупка, ")
+									  << "id = " << order_info.order_id << ", "
+									  << "колличество = " << order_info.count << ", "
+									  << "цена за ед = " << order_info.price << " коп., "
+									  << "инструмент = " << order_info.security_id << std::endl;
 		try {
-			trading_core.HandleOrder(order_info);
+			trading_core.HandleOrder(std::move(order_info));
 		} catch (const std::exception& exc) {
 			std::cerr << "Ошибка: " << exc.what() << std::endl;
 		}

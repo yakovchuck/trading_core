@@ -2,16 +2,18 @@
 
 #include <random>
 
-namespace Trading { namespace Backend {
-	class OrderInfo;
-
+namespace Trading { 
+namespace Core {
+	struct OrderInfo;
+}
+namespace Backend {
 	class OrderReceiver
 	{
 	public:
 		OrderReceiver();
 
 		bool HasNextOrder() const;
-		OrderInfo GetNextOrder();
+		Core::OrderInfo GetNextOrder();
 
 	private:
 		unsigned int orders_count_left_;

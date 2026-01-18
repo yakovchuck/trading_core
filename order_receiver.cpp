@@ -27,7 +27,7 @@ namespace Trading { namespace Backend {
 		return orders_count_left_ > 0;
 	}
 
-	OrderInfo OrderReceiver::GetNextOrder()
+	Core::OrderInfo OrderReceiver::GetNextOrder()
 	{
 		if (orders_count_left_ > 0) {
 			orders_count_left_--;
@@ -42,13 +42,13 @@ namespace Trading { namespace Backend {
 
         Core::OrderType type = (type_dist(rng_) == 0) ? Core::OrderType::kSell : Core::OrderType::kBuy;
         unsigned int count = count_dist(rng_);
-        std::string_view security_id = securities_[security_dist(rng_)];
+        const std::string& security_id = securities_[security_dist(rng_)];
 
         unsigned int price = 0;
         if (market_order_dist(rng_) < 3) {
         	price = price_dist(rng_);
         }
 
-        return OrderInfo(type, next_order_id_++, security_id, count, price);
+        return {type, next_order_id_++, security_id, count, price};
 	}
 }}

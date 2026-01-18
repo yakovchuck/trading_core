@@ -1,5 +1,7 @@
 #include "trading_core.h"
 
+#include "order_info.h"
+
 namespace Trading { namespace Core {
 	TradingCore::TradingCore(std::unique_ptr<ITradePublisher> trade_publisher)
 		: trade_publisher_(std::move(trade_publisher))
@@ -17,7 +19,7 @@ namespace Trading { namespace Core {
 
 	}
 
-	bool TradingCore::HandleOrder(const IOrderInfo& order_info)
+	bool TradingCore::HandleOrder(OrderInfo order_info)
 	{
 		bool res = true;
 
